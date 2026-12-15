@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twin Lanterns — Spot the Difference</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23231b17'/%3E%3Crect x='5' y='7' width='9' height='16' rx='4.5' fill='%23df5a3f' stroke='%23f6dfb7' stroke-width='1.5'/%3E%3Crect x='18' y='7' width='9' height='16' rx='4.5' fill='%232ea89a' stroke='%23f6dfb7' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header id="hud-bar" class="hud-bar" aria-label="Game status and controls">
+      <div class="hud-left">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <line x1="11" y1="3" x2="11" y2="9" stroke="#E5B975" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="25" y1="3" x2="25" y2="9" stroke="#E5B975" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="6" y="9" width="10" height="16" rx="5" fill="#E05A3F" stroke="#F6DFB7" stroke-width="1.4"/>
+            <rect x="20" y="9" width="10" height="16" rx="5" fill="#2FA89B" stroke="#F6DFB7" stroke-width="1.4"/>
+            <circle cx="11" cy="17" r="2.4" fill="#FFF0C2"/>
+            <circle cx="25" cy="17" r="2.4" fill="#E3FFF9"/>
+            <line x1="11" y1="25" x2="11" y2="32" stroke="#E5B975" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="25" y1="25" x2="25" y2="32" stroke="#E5B975" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">Twin Lanterns</span>
+          <div class="stage-meta">
+            <span id="hud-stage-name" class="stage-name">Stage 1 · Dusk Market</span>
+            <span id="hud-difficulty" class="difficulty-pill diff-easy">EASY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-card found-card">
+          <div class="stat-top-row">
+            <span class="stat-label">FOUND</span>
+            <span id="hud-found" class="stat-value">0/7</span>
+          </div>
+          <div id="hud-pips" class="pip-row" aria-label="Differences progress"></div>
+        </div>
+
+        <div class="stat-card remain-card" id="hud-remain-card">
+          <span id="hud-remaining" class="remain-count">7</span>
+          <span class="remain-label">LEFT</span>
+        </div>
+
+        <div class="stat-card timer-card" id="hud-timer-card">
+          <div class="stat-top-row">
+            <span class="stat-label">TIME</span>
+            <span id="hud-timer" class="stat-value mono-val">02:00</span>
+          </div>
+          <div class="timer-track">
+            <div id="hud-timer-fill" class="timer-fill"></div>
+          </div>
+        </div>
+
+        <div class="stat-card score-card">
+          <div class="stat-top-row">
+            <span class="stat-label">SCORE</span>
+            <span id="hud-streak" class="streak-tag hidden">x2</span>
+          </div>
+          <span id="hud-score" class="stat-value mono-val">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-hint" class="hud-btn btn-hint" type="button" title="Reveal one unfound difference (H)">
+          <span class="btn-label">Hint</span>
+          <span id="hud-hints-left" class="btn-count">3</span>
+          <kbd class="keycap">H</kbd>
+        </button>
+        <button id="btn-pause" class="hud-btn" type="button" title="Pause game (P)">
+          <span class="btn-label">Pause</span>
+          <kbd class="keycap">P</kbd>
+        </button>
+        <button id="btn-restart" class="hud-btn" type="button" title="Restart stage (R)">
+          <span class="btn-label">Restart</span>
+          <kbd class="keycap">R</kbd>
+        </button>
+        <button id="btn-mute" class="hud-btn" type="button" title="Toggle audio (M)" aria-pressed="false">
+          <span id="mute-label" class="btn-label">Sound On</span>
+          <kbd class="keycap">M</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage-arena" class="stage-arena">
+      <div class="boards-frame">
+        <section class="panel-card" aria-label="Original scene">
+          <div class="panel-header">
+            <span class="panel-badge badge-original">ORIGINAL</span>
+            <span id="left-panel-note" class="panel-note">Reference Illustration</span>
+          </div>
+          <div class="canvas-mount">
+            <canvas id="canvas-left" width="600" height="540" tabindex="0" aria-label="Original picture"></canvas>
+          </div>
+        </section>
+
+        <div class="center-divider" aria-hidden="true">
+          <div class="divider-line"></div>
+          <div class="divider-medallion">
+            <span id="divider-progress" class="medallion-text">0/7</span>
+          </div>
+          <div class="divider-line"></div>
+        </div>
+
+        <section class="panel-card" aria-label="Altered scene">
+          <div class="panel-header">
+            <span class="panel-badge badge-altered">ALTERED</span>
+            <span id="right-panel-note" class="panel-note">7 Subtle Changes</span>
+          </div>
+          <div class="canvas-mount">
+            <canvas id="canvas-right" width="600" height="540" tabindex="0" aria-label="Altered picture"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <div id="overlay-menu" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="menu-heading">
+        <div class="paper-modal menu-modal">
+          <div class="modal-emblem" aria-hidden="true">
+            <svg viewBox="0 0 72 44" width="64" height="40" fill="none">
+              <path d="M8 10 Q36 2 64 10" stroke="#A67642" stroke-width="2" fill="none"/>
+              <rect x="16" y="10" width="14" height="22" rx="7" fill="#D9553B" stroke="#4D2E1D" stroke-width="2"/>
+              <rect x="42" y="10" width="14" height="22" rx="7" fill="#2A9E91" stroke="#4D2E1D" stroke-width="2"/>
+              <circle cx="23" cy="21" r="3.4" fill="#FFF2C6"/>
+              <circle cx="49" cy="21" r="3.4" fill="#D9FFF9"/>
+              <line x1="23" y1="32" x2="23" y2="40" stroke="#A67642" stroke-width="2" stroke-linecap="round"/>
+              <line x1="49" y1="32" x2="49" y2="40" stroke="#A67642" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h1 id="menu-heading" class="modal-title">Twin Lanterns</h1>
+          <p class="modal-subtitle">Compare the twin hand-painted scenes side by side and spot all 7 hidden differences before the lantern wick burns down.</p>
+
+          <div id="stage-selector" class="stage-selector"></div>
+
+          <div class="menu-actions">
+            <button id="btn-start-play" class="primary-btn" type="button">Begin Investigation</button>
+          </div>
+
+          <div class="menu-rules-strip">
+            <span>Click either side to mark a difference</span>
+            <span class="dot-sep">•</span>
+            <span>Wrong click: -5s penalty</span>
+            <span class="dot-sep">•</span>
+            <span>Keyboard: Arrows + Enter, H Hint, P Pause</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+        <div class="paper-modal compact-modal">
+          <span class="modal-kicker">INVESTIGATION PAUSED</span>
+          <h2 id="pause-heading" class="modal-title small-title">Take a Breath</h2>
+          <p id="pause-summary" class="modal-subtitle">Your timer is safely held while the scenes remain veiled.</p>
+          <div class="modal-btn-row">
+            <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+            <button id="btn-pause-restart" class="secondary-btn" type="button">Restart Stage</button>
+            <button id="btn-pause-menu" class="secondary-btn" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-results" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="results-heading">
+        <div class="paper-modal results-modal">
+          <span id="results-kicker" class="modal-kicker">STAGE COMPLETE</span>
+          <h2 id="results-heading" class="modal-title small-title">Dusk Market Cleared!</h2>
+          <div id="results-stars" class="stars-row" aria-label="Star rating"></div>
+          <p id="results-message" class="modal-subtitle">Every hidden detail caught with a sharp lantern eye.</p>
+
+          <div class="results-grid">
+            <div class="result-cell">
+              <span class="result-label">FOUND</span>
+              <span id="res-found" class="result-val">7/7</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">TIME USED</span>
+              <span id="res-time" class="result-val mono-val">00:46</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">ACCURACY</span>
+              <span id="res-accuracy" class="result-val mono-val">100%</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">FINAL SCORE</span>
+              <span id="res-score" class="result-val mono-val">1,940</span>
+            </div>
+          </div>
+
+          <div class="modal-btn-row">
+            <button id="btn-next-stage" class="primary-btn" type="button">Next Stage</button>
+            <button id="btn-replay-stage" class="secondary-btn" type="button">Play Again</button>
+            <button id="btn-results-menu" class="secondary-btn" type="button">Stage Select</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer-bar" class="footer-bar">
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite">
+        Study both panels closely — click either side to circle a difference.
+      </div>
+      <div class="controls-legend">
+        <span class="legend-item"><kbd class="keycap keycap-wide">Arrows</kbd> Loupe</span>
+        <span class="legend-item"><kbd class="keycap keycap-wide">Enter</kbd> Spot</span>
+        <span class="legend-item"><kbd class="keycap">H</kbd> Hint (-150)</span>
+        <span class="legend-item"><kbd class="keycap">P</kbd> Pause</span>
+        <span class="legend-item"><kbd class="keycap">R</kbd> Restart</span>
+        <span class="legend-item"><kbd class="keycap">M</kbd> Mute</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
