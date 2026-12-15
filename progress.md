@@ -38,3 +38,8 @@
 - `vendor/makefun-game.ts` SHA-256 與套件原檔一致：`dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129`。
 - `LICENSE` 與 `canonical-MIT.txt` 位元組完全一致（1,066 bytes）。
 - `main.ts` 連續兩次匯出至不同目錄，`dossier.json` SHA-256 完全一致：`6224524b96ca5ce71c2321fee76d844946b6d81108dddf60059959e077c42336`（798,609 bytes，含 4 張截圖與 13 個原始碼模組 137,496 bytes），整個輸出樹 `diff -r` 零差異。
+
+## 8. 第一輪手感參數修訂（2026-12-15）
+- 僅局部編輯 `game/src/gameState.js`（+3/-2 行）：新增具名常數 `HIT_GRACE_RADIUS = 12`，將差異點擊判定半徑寬容餘量由 `+8px` 提升至 `+12px`，改善細長或邊角物件的點選手感。
+- 通過 `node --check game/src/gameState.js` 語法檢驗。
+- 重新執行兩次 `main.ts` 匯出檢查：兩次 `dossier.json`（798,662 bytes）SHA-256 完全一致，皆為 `99b4ffd95130d115d89e3eee17586371dbce44f3f8be7e3b744e8c3eb50077d6`，且輸出目錄 `diff -r` 零差異。

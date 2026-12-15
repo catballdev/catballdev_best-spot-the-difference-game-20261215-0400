@@ -9,6 +9,7 @@ export const HINT_COST = 150;
 export const MAX_HINTS = 3;
 export const HINT_DURATION = 4.2;
 export const MISS_FLASH_DURATION = 0.85;
+export const HIT_GRACE_RADIUS = 12;
 
 export function createGameState() {
   return {
@@ -105,13 +106,13 @@ export function inspectPoint(state, x, y, audio) {
 
   state.clicksTotal += 1;
 
-  // Find closest unfound difference within forgiving hit radius (+8px grace)
+  // Find closest unfound difference within forgiving hit radius (+12px grace)
   let bestDiff = null;
   let bestDist = Infinity;
   for (const diff of state.level.differences) {
     if (state.foundIds.includes(diff.id)) continue;
     const dist = Math.hypot(clampedX - diff.x, clampedY - diff.y);
-    if (dist <= diff.radius + 8 && dist < bestDist) {
+    if (dist <= diff.radius + HIT_GRACE_RADIUS && dist < bestDist) {
       bestDist = dist;
       bestDiff = diff;
     }
