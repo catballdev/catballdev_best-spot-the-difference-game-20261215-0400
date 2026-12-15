@@ -224,36 +224,39 @@ body {
 }
 
 .remain-card {
-  min-width: 78px;
-  padding: 4px 12px;
+  min-width: 84px;
+  padding: 4px 13px;
   flex-direction: row;
   gap: 6px;
-  background: linear-gradient(135deg, rgba(240, 182, 83, 0.22), rgba(220, 91, 63, 0.18));
-  border: 1px solid rgba(240, 182, 83, 0.52);
+  background: linear-gradient(135deg, rgba(244, 188, 86, 0.3), rgba(220, 91, 63, 0.24));
+  border: 1.5px solid rgba(246, 194, 98, 0.72);
+  box-shadow: 0 0 12px rgba(240, 182, 83, 0.22);
 }
 
 .remain-card.all-found {
-  background: linear-gradient(135deg, rgba(44, 184, 168, 0.28), rgba(92, 232, 215, 0.18));
-  border-color: rgba(92, 232, 215, 0.65);
+  background: linear-gradient(135deg, rgba(44, 184, 168, 0.32), rgba(92, 232, 215, 0.22));
+  border-color: rgba(92, 232, 215, 0.78);
+  box-shadow: 0 0 12px rgba(92, 232, 215, 0.24);
 }
 
 .remain-count {
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 700;
-  color: #ffe09a;
+  color: #ffecaf;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
   line-height: 1;
 }
 
 .remain-card.all-found .remain-count {
-  color: #88fff1;
+  color: #93fff2;
 }
 
 .remain-label {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #f6e1bc;
+  color: #fff2d4;
   line-height: 1;
 }
 

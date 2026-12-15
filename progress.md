@@ -43,3 +43,11 @@
 - 僅局部編輯 `game/src/gameState.js`（+3/-2 行）：新增具名常數 `HIT_GRACE_RADIUS = 12`，將差異點擊判定半徑寬容餘量由 `+8px` 提升至 `+12px`，改善細長或邊角物件的點選手感。
 - 通過 `node --check game/src/gameState.js` 語法檢驗。
 - 重新執行兩次 `main.ts` 匯出檢查：兩次 `dossier.json`（798,662 bytes）SHA-256 完全一致，皆為 `99b4ffd95130d115d89e3eee17586371dbce44f3f8be7e3b744e8c3eb50077d6`，且輸出目錄 `diff -r` 零差異。
+
+## 9. 第二輪視覺細節修訂與截圖重拍（2026-12-15）
+- 僅局部編輯 `game/styles.css`（與第一輪不同檔案，+14/-11 行）：強化 HUD `.remain-card`、`.remain-count` 與 `.remain-label` 的琥珀金／青瓷邊框、發光陰影與字色對比，讓剩餘計數器（`5 LEFT`／`4 LEFT`／`0 LEFT`）於全圖與聯絡表縮圖中更具辨識度。
+- 重新透過無頭 Chromium 執行三關完整通關實測與四張截圖重拍（零控制台錯誤、零外部網路請求），並逐張目視覆核：
+  - `screenshots/1-cover-market.jpg`：1280×720，165,432 bytes（161.6 KiB）
+  - `screenshots/2-menu.jpg`：1280×720，94,696 bytes（92.5 KiB）
+  - `screenshots/3-harbor-play.jpg`：1280×720，144,804 bytes（141.4 KiB）
+  - `screenshots/4-results.jpg`：1280×720，86,733 bytes（84.7 KiB）
